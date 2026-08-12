@@ -32,9 +32,11 @@ router.get("/viewuser", async (req, res) => {
   }
 });
 //http://localhost:5000/api/user/singleuser/232232
-router.get("/singleuser", async (req,res)=>{
+router.get('/singleuser/:userid', async (req,res)=>{
+  const uid = req.params.userid
   try {
-    
+    const users= await User.findById(uid)
+    res.json(users)
   } catch (error) {
     res.status(500).json({ error: error });
   }
