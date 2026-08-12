@@ -31,5 +31,14 @@ router.get("/viewuser", async (req, res) => {
     res.status(500).json({ error: error });
   }
 });
+//http://localhost:5000/api/user/singleuser/232232
+router.get("/singleuser", async (req,res)=>{
+  try {
+    
+  } catch (error) {
+    res.status(500).json({ error: error });
+  }
+})
+
 
 module.exports = router;
