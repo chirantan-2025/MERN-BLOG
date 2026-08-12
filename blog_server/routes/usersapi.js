@@ -31,6 +31,7 @@ router.get("/viewuser", async (req, res) => {
     res.status(500).json({ error: error });
   }
 });
+
 //http://localhost:5000/api/user/singleuser/232232
 router.get('/singleuser/:userid', async (req,res)=>{
   const uid = req.params.userid
@@ -42,5 +43,19 @@ router.get('/singleuser/:userid', async (req,res)=>{
   }
 })
 
-
+//http://localhost:5000/api/user/updateuser/232232
+router.put('/updateuser/:userid',async (req, res)=>{
+  const uid = req.params.userid
+  try {
+    const users=await User.findByIdAndUpdate(
+      uid,
+      //req.body, ===> will take all the fields and update every data
+      {$set:req.body}, // this will update the single data which i want to update. For Example - only name, only email
+      {new:true}
+    )
+    res.json(users)
+  } catch (error) {
+    res.status(500).json({ error: error });
+  }
+})
 module.exports = router;
