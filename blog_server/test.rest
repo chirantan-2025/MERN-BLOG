@@ -1,0 +1,13 @@
+GET http://localhost:5000/api/user/viewuser
+content-type: application/json
+
+# POST http://localhost:5000/api/user/adduser
+# content-type: application/json
+
+# {
+#   "user_name":"Tanu",
+#   "user_email":"tanu@gmail.com",
+#   "user_dob":"2020-10-12",
+#   "gender":"female",
+#   "user_password":"1234"
+# }
